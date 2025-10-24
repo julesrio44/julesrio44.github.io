@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #FFFFFF;
+}
+
+body {
+    /* Fond avec gradient pour la lisibilité du texte au centre */
+    background-image: 
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6) 30%, transparent 80%),
+        url("vinland.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navigation Principale (Identique aux autres pages) --- */
+.chemin-navigation {
+    width: 100%;
+    background-color: rgba(30, 45, 55, 0.85);
+    backdrop-filter: blur(5px);
+    border-bottom: 3px solid #7a5e4a; /* Brun bois */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+}
+
+.chemin-navigation ul {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    list-style: none;
+}
+
+.chemin-navigation li {
+    position: relative;
+}
+
+.chemin-navigation li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 2px;
+    background: repeating-linear-gradient(
+        90deg, 
+        #a9c8e4, #a9c8e4 4px, 
+        transparent 4px, transparent 8px
+    );
+    opacity: 0.7;
+}
+
+.chemin-navigation .etape {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #f0f4f8; /* Blanc neige */
+    padding: 1rem 2rem;
+    min-height: 80px;
+    transition: all 0.3s ease;
+}
+
+.chemin-navigation .etape:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.chemin-navigation .etape.active {
+    color: #FFFFFF;
+    border-bottom: 3px solid #a9c8e4; /* Bleu ciel */
+    background-color: rgba(169, 200, 228, 0.1);
+}
+
+.chemin-navigation .titre-etape {
+    font-family: 'Georgia', 'Times New Roman', Times, serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.chemin-navigation .desc-etape {
+    font-size: 0.8rem;
+    color: #a9c8e4; /* Bleu ciel */
+}
+
+.chemin-navigation .etape.active .desc-etape {
+    font-weight: bold;
+}
+
+.chemin-navigation .nav-icon {
+    display: none;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 5px;
+}
+
+.chemin-navigation .etape.active .nav-icon {
+    display: block;
+    opacity: 0.9;
+}
+
+
+/* --- Contenu principal (Style 'Guerre' mais couleurs 'Village') --- */
+.profil-conteneur {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+}
+
+.profil-boite {
+    width: 90%;
+    max-width: 900px;
+    /* Suppression de la box et de la scrollbar */
+    /* max-height: 80vh; */
+    /* overflow-y: auto; */
+    /* background-color: rgba(240, 244, 248, 0.92); */
+    /* border: 1px solid #a9c8e4; */
+    /* box-shadow: 0 5px 20px rgba(42, 61, 69, 0.3); */
+    /* backdrop-filter: blur(3px); */
+    
+    color: #2a3d45; /* Texte bleu/gris foncé */
+    padding: 2rem 2.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    
+    /* Ombre pour la lisibilité sur le fond */
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.profil-boite section {
+    margin-bottom: 2.5rem;
+}
+
+.profil-boite h2 {
+    font-family: 'Georgia', 'Times New Roman', Times, serif;
+    color: #7a5e4a; /* Brun bois */
+    font-size: 2rem;
+    border-bottom: 2px solid #a9c8e4;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.profil-boite h3 {
+    font-family: 'Georgia', serif;
+    color: #2a3d45; /* Bleu/Gris foncé */
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.profil-boite p {
+    margin-bottom: 1rem;
+}
+
+/* --- Style pour la Vidéo [cahier des charges: 97] --- */
+.video-conteneur {
+    position: relative;
+    padding-bottom: 56.25%; /* Ratio 16:9 */
+    height: 0;
+    overflow: hidden;
+    margin-top: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.video-conteneur iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* --- Pied de page (Identique aux autres pages) --- */
+footer {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: rgba(30, 45, 55, 0.95);
+    color: #a9c8e4;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #7a5e4a;
+    z-index: 10;
+}
+
+
+/* --- Réglages Responsive (Mobile) --- */
+@media (max-width: 768px) {
+    .chemin-navigation ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chemin-navigation li:not(:last-child)::after {
+        display: none;
+    }
+
+    .chemin-navigation .etape {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .chemin-navigation .etape.active {
+        border-bottom: none;
+        border-left: 4px solid #a9c8e4;
+    }
+    
+    .chemin-navigation .desc-etape {
+        display: none;
+    }
+
+    .chemin-navigation .nav-icon {
+        display: none;
+        margin-bottom: 0;
+    }
+
+    .chemin-navigation .etape.active .nav-icon {
+        display: block;
+    }
+
+    .profil-conteneur {
+        padding: 1rem 0.5rem;
+    }
+
+    .profil-boite {
+        width: 95%;
+        /* max-height: 85vh; */ /* Suppression scrollbar */
+        padding: 1.5rem 1rem;
+    }
+    
+    .profil-boite h2 {
+        font-size: 1.6rem;
+    }
+
+    .profil-boite th, 
+    .profil-boite td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* --- STYLES DES SOUS-MENUS (CORRIGÉ) --- */
+
+/* Appliqué au <ul> du sous-menu */
+.chemin-navigation .sous-menu {
+    display: none; /* Caché par défaut */
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    background-color: rgba(30, 45, 55, 0.95); 
+    border: 1px solid #7a5e4a; 
+    border-top: none; 
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 220px; 
+    z-index: 110; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    
+    /* Correction : s'assurer que le layout n'est pas flex-row */
+    flex-direction: column; 
+}
+
+/* Affichage au survol du LI parent */
+.chemin-navigation li:hover > .sous-menu {
+    display: block;
+}
+
+/* Appliqué au <li> dans le sous-menu */
+.chemin-navigation .sous-menu li {
+    width: 100%;
+    /* Correction : forcer le comportement de liste */
+    display: list-item; 
+}
+
+/* Assure que les '...' ne s'appliquent pas dans le sous-menu */
+.chemin-navigation .sous-menu li::after {
+    display: none; 
+}
+
+/* Appliqué au <a> dans le sous-menu */
+.chemin-navigation .sous-menu li a,
+.chemin-navigation .sous-menu li a:visited { /* CORRECTION : Cible les liens visités (violets) */
+    display: block; /* Force l'empilement vertical */
+    padding: 0.75rem 1.25rem;
+    text-decoration: none; /* Enlève le soulignement */
+    color: #f0f4f8; /* Force la couleur blanc-neige */
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+    
+    /* Réinitialisation des styles du parent */
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: auto;
+    border: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transform: none;
+}
+
+.chemin-navigation .sous-menu li a:hover {
+    background-color: rgba(169, 200, 228, 0.1); /* Highlight bleu */
+    color: #FFFFFF;
+    transform: none; 
+}
